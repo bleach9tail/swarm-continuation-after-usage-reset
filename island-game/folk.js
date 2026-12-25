@@ -310,7 +310,7 @@ const TOPN = { ruffle: 'shirt', varsity: 'crew', peplum: 'puff', sailor: 'long',
 
 // everything a person wears, as pieces
 function dressUp(b, L, B, baby) {
-  const d = new Dress(b, L), of = baby ? 'onesie' : L.outfit, X0 = WEAR[of], T = new Bake(), A = new Bake(), P = new Bake(), w = B.bw, bl = B.bl, dn = B.leg / (.66 * bl), yy = v => v * bl * (v < 0 ? dn : 1), E = { w, bl, yy, L, c2: L.c3 || '#ffffff' }, LE = { leg: B.leg, w, bl, gy: h => -B.leg + h * B.leg, al: .5 * bl }; T.m = A.m = P.m = 3; T.skin = A.skin = P.skin = L.skin; let shoe = null;
+  const d = new Dress(b, L), of = baby ? 'onesie' : FULLS[L.outfit] || WEAR[L.outfit] || L.outfit === 'onesie' ? L.outfit : 'mix', /* a name it does not know still gives a top and bottoms, so nobody is ever undressed */ X0 = WEAR[of], T = new Bake(), A = new Bake(), P = new Bake(), w = B.bw, bl = B.bl, dn = B.leg / (.66 * bl), yy = v => v * bl * (v < 0 ? dn : 1), E = { w, bl, yy, L, c2: L.c3 || '#ffffff' }, LE = { leg: B.leg, w, bl, gy: h => -B.leg + h * B.leg, al: .5 * bl }; T.m = A.m = P.m = 3; T.skin = A.skin = P.skin = L.skin; let shoe = null;
   const star = (x, y, z, s, q) => T.shape(h => { for (let i = 0; i < 10; i++) { const a = PI / 2 + i * PI / 5, r = i % 2 ? s * .48 : s; i ? h.lineTo(Math.cos(a) * r, Math.sin(a) * r) : h.moveTo(Math.cos(a) * r, Math.sin(a) * r); } }, .02, q, x, y, z, { rx: -.12 }), val = v => typeof v === 'function' ? v(L) : v;
   if (of === 'onesie') { const c = L.c1; d.shell({ f: (p, t) => p === 0 ? .71 - t : AR(p) ? .95 - t : LG(p) ? 2 : -1, off: .02, soft: 5, c, pr: 'stars', c2: lt(c, .55) }); d.collar(lt(c, .5), .02); }
   else if (of === 'mix') {

@@ -63,6 +63,11 @@ const grassMat = T => { const m = new THREE.MeshStandardMaterial({ roughness: .7
     gc*=mix(.62,1.16,k.x)*(.9+.2*fract(k.y*.37+r));gc=mix(gc,gc*vec3(1.25,1.12,.7),k.x*k.x*.35);gc=mix(gc,vec3(.7,.775,.88),Sn*(.35+.6*k.x));`);
   s.fragmentShader = FADE + 'uniform float uD;varying vec3 gc;varying float vE;\n' + s.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=gc*vec3(1.,.66,.28)*vE*(1.-uD)*1.3;').replace('#include <clipping_planes_fragment>', FADEM).replace('#include <color_fragment>', 'diffuseColor.rgb=gc;').replace('#include <normal_fragment_begin>', 'float faceDirection=1.;vec3 normal=normalize(vNormal);vec3 geometryNormal=normal;');
 }; return m; };
+// the lawn behind people in the dress-up and photo pictures: short where they stand, taller farther back
+const lawnM = {}; let lawnQ; const lawnG = th => {
+  if (!lawnQ) { const rn = seeded('lawn'), P = []; for (let i = 0; i < 5200; i++) { const x = (rn() - .5) * 34, z = 4 - rn() ** 1.25 * 21; P.push(x, -.02, z, (z > -4.2 + Math.sin(x * 1.3) * .8 ? 1 : 0) + rn() * .98); } const q = grassGeo(); lawnQ = new THREE.InstancedBufferGeometry(); lawnQ.setAttribute('position', q.P); lawnQ.setAttribute('k', q.K); lawnQ.setIndex(q.I); lawnQ.setAttribute('o', new THREE.InstancedBufferAttribute(new Float32Array(P), 4)); }
+  lawnQ.instanceCount = Math.round(5200 * (W.pc ? 1 : .6) * (W.gq ?? 1)); const m = new THREE.Mesh(lawnQ, lawnM[th] ||= grassMat({ ...THEMES[th], key: th })); m.frustumCulled = false; m.receiveShadow = true; return m;
+};
 const plotAt = (x, z) => { const c = clamp(Math.floor((x + 72) / 24), 0, 5), r = clamp(Math.floor((z + 55) / 25), 0, 3); return r * 6 + c; };
 function grassAt(i, x, z) { // 0: nothing grows here, 1: wild grass, 2: a mown lawn
   if (i.own) return i.own.grass(x, z);
