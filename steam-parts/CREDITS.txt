@@ -1,0 +1,11 @@
+Sunny Family Islands: what it is made with
+
+3D engine: three.js r147, MIT license (lib/three-LICENSE.txt)
+Window: Electron, MIT license, and Chromium (LICENSES.chromium.html)
+Steam link: steamworks.js, MIT license. Steamworks by Valve.
+Letters: M PLUS Rounded 1c and Mochiy Pop One, SIL Open Font License (lib/round-LICENSE.txt, lib/mochiy-LICENSE.txt)
+Bodies, hair and part of the clothes: MakeHuman and its community, CC0 1.0 (public domain)
+Wood, stone, grass and cloth surfaces: Poly Haven, CC0 1.0 (public domain)
+Voices: made with Kokoro, Apache License 2.0; giggles and baby sounds from FSD50K clips released under CC0 1.0
+Music: made for this game, played with the GeneralUser GS instruments by S. Christian Collins
+Everything else was made for this game.

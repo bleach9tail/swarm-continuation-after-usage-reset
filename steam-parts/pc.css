@@ -1,0 +1,7 @@
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:500;src:url(lib/round-500.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:700;src:url(lib/round-700.woff2) format("woff2")}
+@font-face{font-family:"M PLUS Rounded 1c";font-weight:800;src:url(lib/round-800.woff2) format("woff2")}
+@font-face{font-family:"Mochiy Pop One";font-weight:400;src:url(lib/mochiy.woff2) format("woff2")}
+html,body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}input,textarea{user-select:text}
+/* a television cuts off a little at the edges, so nothing important sits right there */
+body.pc #top{padding:16px 22px}body.pc #nav{bottom:18px}body.pc #btns{right:24px;bottom:100px}body.pc #padbar{left:24px;bottom:20px}

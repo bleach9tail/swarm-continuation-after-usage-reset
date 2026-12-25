@@ -1,0 +1,61 @@
+SUNNY FAMILY ISLANDS - draft version for Windows
+
+HOW TO START
+1. Right-click the zip file and choose "Extract All". (The game does not work from inside the zip.)
+2. Open the new folder and double-click "Sunny Family Islands".
+3. Windows may say "Windows protected your PC", because this draft is not signed yet.
+   Click "More info", then "Run anyway". It should only ask once.
+
+ON THE BIG TV
+- Plug the HDMI cable into the PC and the TV, and choose that HDMI input on the TV.
+- Press the Windows key and P together, then choose "Duplicate" or "Second screen only".
+- The game fills the screen. F11 switches between full screen and a window.
+
+- On the TV, choose "Game" picture mode. It makes the controller feel quicker.
+- Laptop: keep it plugged into the wall, so it runs at full speed.
+
+NO SOUND?
+- With HDMI, Windows often sends the sound to the wrong place.
+  In the game: tap your picture at the top right, then under Sound pick your TV (or the laptop)
+  and press "Play a test sound".
+- Also check that the TV volume is up.
+
+IF IT FEELS SLOW
+- Press F3. A small box shows the speed and the name of the graphics chip.
+  Take a photo of it and send it to me.
+
+THE PS5 CONTROLLER
+- Easiest: plug it in with its USB cable.
+- Without a cable: hold Create and PS together until the light flashes,
+  then add it in Windows under Settings, Bluetooth.
+- Press any button in the game and it switches to the controller.
+
+  Left stick        walk
+  Right stick       look around
+  Cross             talk, open, pick up, choose
+  Circle            back, get off, get out
+  Square            jump, or talk to the person next to you when it says so
+  Triangle          moves and dances
+  L1                scooter and car
+  R1                fly (when you have wings)
+  L2 and R2         closer and farther
+  Options           the menu at the bottom
+
+NEW THINGS TO TRY
+- Drop in: open the menu with Options, choose "Drop in" and move through the faces.
+- Person card: talk to somebody and scroll down. Feed them and give presents
+  to find out what they love.
+- Cook together: choose it on a person's card, or walk up to the stove at home
+  when somebody is there. Press Cross when the ring turns green.
+- Trips: fly from the airport, pack your bags and take pictures at every stop.
+  In Hawaii, look for the SNORKEL stand on the beach.
+- Your pictures: tap your picture at the top right, then "My photos".
+
+ON THE FARM
+- Go to Travel and choose "My farm".
+- Hold Cross and walk along the rows to dig, plant, water and pick.
+- L1 and R1 change the seeds.
+
+SAVING AND LEAVING
+- The game saves by itself.
+- To leave: tap your picture at the top right, then "Save and close the game".

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunny Family Islands</title>
+<meta name="claude:search" content="A 3D cartoon family life game for children. Walk a character around open islands joined by bridges, build houses and shops, decorate see-through houses with upstairs and downstairs, change ages, get married, raise children, adopt pets, fish, dance, talk with family members who have their own personalities and voices, and play mini games. Similar in spirit to dollhouse and virtual island games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Mochiy+Pop+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="The game world" tabindex="-1"></canvas>
+<div id="tags" aria-hidden="true"></div>
+<main id="title">
+  <div class="tcard">
+    <h1>Sunny Family Islands</h1>
+    <p>Make a family, build a town, and live on your own islands.</p>
+    <div id="accounts"><div id="load"><p>Getting the islands ready...</p><i><b></b></i></div></div>
+    <small id="saveNote">Your game saves by itself.</small>
+  </div>
+</main>
+<div id="game" hidden>
+  <header id="top">
+    <button id="placeBtn" data-a="placeName"><b id="place"></b><span id="date"></span></button>
+    <button id="coins" data-a="games" aria-label="Coins. Play games to earn more"></button>
+    <button id="snd" data-a="sound" aria-label="Sound on or off"></button>
+    <button id="meBtn" data-a="account" aria-label="My account"></button>
+  </header>
+  <div id="bar" hidden></div>
+  <div id="pad" aria-hidden="true"><i></i></div>
+  <div id="btns">
+    <button id="act2" data-a="act2" hidden></button>
+    <button id="act" data-a="act" hidden></button>
+    <div>
+      <button id="flyb" data-a="flyb" aria-label="Fly" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13Q3 1 2 7t8 7q-6 1-4 5t6-3M12 13Q21 1 22 7t-8 7q6 1 4 5t-6-3M12 9v10"/></svg></button>
+      <button id="ride" data-a="ride" aria-label="Ride your scooter"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 19h8q0-5 4-6L16 4h-3"/></svg></button>
+      <button id="emob" data-a="emotes" aria-label="Moves and dances"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.3"/><path d="M4.5 6.5l4 4.2h7l4-4.2M9 10.7v5l-2.6 5M15 10.7v5l2.6 5M9 15.7h6"/></svg></button>
+      <button id="jump" data-a="jumpup" aria-label="Jump"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l7-8 7 8M5 20l7-8 7 8"/></svg></button>
+    </div>
+  </div>
+  <nav id="nav" aria-label="Game menu"></nav>
+</div>
+<section id="sheet" role="dialog" aria-labelledby="sheetT" tabindex="-1" hidden>
+  <header><h2 id="sheetT"></h2><button data-a="close" aria-label="Close"></button></header>
+  <div id="sheetB"></div>
+</section>
+<div id="over" tabindex="-1" hidden></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="lines.js"></script>
+<script src="minigames.js"></script>
+<script src="sound.js"></script>
+<script src="fx.js"></script>
+<script src="models.js"></script><script src="folk.js"></script><script src="people.js"></script>
+<script src="motion.js"></script>
+<script src="style.js"></script>
+<script src="clothes.js"></script>
+<script src="world.js"></script>
+<script src="solid.js"></script>
+<script src="season.js"></script>
+<script src="school.js"></script>
+<script src="winter.js"></script>
+<script src="town.js"></script>
+<script src="magic.js"></script>
+<script src="nature.js"></script>
+<script src="autos.js"></script>
+<script src="cars.js"></script>
+<script src="fun.js"></script>
+<script src="places.js"></script>
+<script src="trips.js"></script>
+<script src="fashion.js"></script>
+<script src="wonder.js"></script>
+<script src="poses.js"></script>
+<script src="regions.js"></script>
+<script src="details.js"></script>
+<script src="creatures.js"></script>
+<script src="weather.js"></script>
+<script src="park.js"></script>
+<script src="shops.js"></script>
+<script src="arcade.js"></script>
+<script src="wear.js"></script>
+<script src="finds.js"></script>
+<script src="toys.js"></script>
+<script src="farmart.js"></script>
+<script src="farm.js"></script>
+<script src="tour.js"></script>
+<script src="game.js"></script>
+<script src="heart.js"></script>
+<script src="cook.js"></script>
+<script src="pad.js"></script>
+</body>
+</html>

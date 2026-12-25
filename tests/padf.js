@@ -1,0 +1,15 @@
+// node padf.js : the farm with a pretend PS5 controller
+(async () => { const g = await require('./h.js')(960, 540), { p, errs } = g; await p.waitForSelector('[data-a=start]', { timeout: 60000 });
+  await p.evaluate(() => { window.GPD = { id: 'DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c Product: 0ce6)', index: 0, connected: true, axes: [0, 0, 0, 0], buttons: Array.from({ length: 18 }, () => ({ pressed: false, value: 0 })) }; navigator.getGamepads = () => [GPD]; window.wt = ms => new Promise(r => setTimeout(r, ms)); window.btn = (n, v) => { GPD.buttons[n] = { pressed: !!v, value: v ? 1 : 0 }; }; window.pr = async n => { btn(n, 1); await wt(120); btn(n, 0); await wt(120); };
+    W.hold = 1; W.paused = true; draft = { p: newPerson({ age: 9, name: 'Ruby' }), theme: 'sunny' }; startGame(draft.p); S.day = 200; S.done.pad = 1; closeSheet(); W.paused = false; draw(); farmGo(); });
+  await p.waitForFunction(() => S.cur === 'farm' && FARM.i && !FD.trav && sheet, null, { timeout: 60000, polling: 200 });
+  const L = async (n, s) => console.log(n, JSON.stringify(await p.evaluate(s => (0, eval)(`(async()=>{${s}})()`), s)));
+  await p.evaluate(() => { FX.render = () => { }; W.paused = false; window.at = (x, z) => { const a = W.pl; a.x = FARM.i.x + x; a.z = FARM.i.z + z; a.y = W.height(a.x, a.z); W.yaw = 0; }; });
+  await L('help sheet', 'await pr(1);await wt(300);return [sheet&&sheet.k,document.body.className]');
+  await L('dig a row', 'const f=FB.find(q=>ownB(q.n));at(f.x-6,f.z+2.4);await wt(500);const b0=$("#act").textContent;btn(0,1);GPD.axes[0]=.55;await wt(5200);GPD.axes[0]=0;btn(0,0);await wt(300);return [b0,Object.keys(farmS().t).length,$("#act").textContent,$("#padbar").textContent,vis($("#seedb"))]');
+  await L('seeds', 'const a=farmS().sel;await pr(5);const b=farmS().sel;await pr(5);const c=farmS().sel;await pr(4);await pr(4);return [a,b,c,farmS().sel,W.ride?1:0]');
+  await L('plant and water', 'const f=FB.find(q=>ownB(q.n));for(let q=0;q<2;q++){at(f.x-6,f.z+2.4);await wt(200);btn(0,1);GPD.axes[0]=.55;await wt(5200);GPD.axes[0]=0;btn(0,0);await wt(200);}return Object.values(farmS().t).map(t=>[t[0],t[2]>0?1:0].join(":"))');
+  await L('orders', 'at(FAT.board[0],FAT.board[1]+1.6);await wt(500);await pr(0);await wt(300);const k=sheet&&sheet.k,e=PAD.el&&(PAD.el.textContent||PAD.el.getAttribute("aria-label"));await pr(1);await wt(200);return [k,e,!sheet]');
+  await L('tractor', 'farmS().x=5000;farmS().up.tract=1;fYard();await wt(200);at(FAT.tract[0]+2.4,FAT.tract[1]);await wt(500);const h=$("#act").textContent;await pr(0);await wt(300);const on=W.fun&&W.fun.k,bar=$("#padbar").textContent;const x=W.pl.x,z=W.pl.z;GPD.axes[1]=-1;await wt(2500);GPD.axes[1]=0;const d=Math.hypot(W.pl.x-x,W.pl.z-z)|0;await pr(1);await wt(300);return [h,on,bar,d,W.fun?1:0]');
+  await L('menu', 'await pr(9);await wt(200);const m=PAD.el&&PAD.el.id||PAD.el&&PAD.el.dataset.a;await pr(1);return [m,PAD.hud]');
+  console.log(errs.length ? 'ERR ' + errs.slice(0, 3).map(e => e.slice(0, 500)) : 'no errors'); await g.end(); })().catch(e => { console.log('CRASH', e.message.slice(0, 700)); process.exit(1); });

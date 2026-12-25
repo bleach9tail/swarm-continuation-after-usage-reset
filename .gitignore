@@ -1,0 +1,19 @@
+# built or installed, never saved here
+node_modules/
+steam-parts/app/
+steam-parts/build/
+steam-parts/icon.ico
+tests/out/
+tests/.slots/
+tests/.game/
+tests/.profile*/
+*.zip
+__pycache__/
+.DS_Store
+Thumbs.db
+# private things
+.env*
+*.pem
+*.key
+*.p12
+*.pfx

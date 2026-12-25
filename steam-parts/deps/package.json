@@ -1,0 +1,13 @@
+{
+  "name": "sunny-family-islands-parts",
+  "private": true,
+  "description": "What the Windows version is built with. Run npm install here first.",
+  "dependencies": {
+    "@electron/packager": "20.3.1",
+    "@fontsource/m-plus-rounded-1c": "5.3.1",
+    "@fontsource/mochiy-pop-one": "5.3.1",
+    "electron": "45.8.2",
+    "steamworks.js": "0.4.0",
+    "three": "0.147.0"
+  }
+}

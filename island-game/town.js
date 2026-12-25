@@ -1,0 +1,29 @@
+// The town grows: families whose parents are about the same age, and new places that turn up in towns you already have.
+const FAMS = [ // house, its name, the two parents' ages, and their kids
+  { t: 'tall', n: 'Big family house', pair: [34, 35], kids: [10, 5] }, { t: 'farm', n: 'Grandparents’ farm', pair: [63, 64], kids: [] }, { t: 'townhouse', n: 'Corner house', pair: [41, 42], kids: [16, 12] },
+  { t: 'mushroom', n: 'Baby’s house', pair: [27, 28], kids: [1] }, { t: 'modern', n: 'Glass house', pair: [38, 37], kids: [7] }
+];
+function family(home, isl, pair, ages) { // two grown-ups close in age, married, with their kids
+  const add = o => { const p = newPerson({ home, isl, ...o }); S.people.push(p); return p; }, a = add({ age: pair[0], call: 'mom' }), b = pair.length > 1 ? add({ age: pair[1], call: 'dad' }) : null; if (b) { a.spouse = b.id; b.spouse = a.id; if (!['short', 'side', 'bald', 'afro', 'curly'].includes(b.look.hair)) b.look.hair = 'short'; if (CASUAL.indexOf(b.look.outfit) < 0 || ['dress', 'flowers'].includes(b.look.outfit)) b.look.outfit = 'tee'; S.rel[rk(a, b)] = 90; }
+  const l = ages.map(g => add({ age: g, parents: [a, b].filter(Boolean).map(q => q.id), look: childLook(a, b) })); for (const k of l) { bump(a, k, 80); if (b) bump(b, k, 80); l.forEach(q => q !== k && S.rel[rk(q, k)] == null && bump(q, k, 60)); } return [a, b, ...l].filter(Boolean);
+}
+function parentsFor(p) { // a mom and dad for a child, one year apart
+  const n = S.people.length, [a, b] = family(p.home, p.isl, [p.age + 27, p.age + 28], []); for (const q of [a, b]) { q.look.skin = p.look.skin; if (hash(q.id) % 3) q.look.hc = p.look.hc; q.look.hat = 'none'; bump(q, p, 85); } p.parents = [a.id, b.id]; return S.people.slice(n);
+}
+// ---------- places that every town gets once ----------
+const NEWPL = ['school', 'academy', 'cocoa', 'rink', 'magicshop', 'airport'], NEWTX = { airport: 'Fly to Switzerland, Hawaii or Mexico', magicshop: 'Mix a magic potion', school: 'Learn, play and graduate', academy: 'Uniforms, art and dance', cocoa: 'Warm up with your family', rink: 'Skate, spin, meet a penguin' };
+let freshL = null; const BEST = { school: [15], academy: [8], cocoa: [19], rink: [20, 22], magicshop: [11, 5, 17], airport: [5, 0, 23, 6, 22] };
+function grow() {
+  S.has ||= {}; const i = S.islands[0], free = () => i.plots.map((b, k) => b ? -1 : k).filter(k => k >= 0), all = () => S.islands.flatMap(q => q.plots).filter(Boolean), old = !S.v4, L = [];
+  if (old) for (const b of all()) if (b.t === 'school') { const R0 = ROOMS.school(); if (b.name === 'School') b.name = 'Public school'; const same = b.rooms.findIndex(r => r.n === 'Classroom' && !r.items.some(o => o.k === 'sdesk')); if (same >= 0 && b.rooms[same].items.length < 8) b.rooms[same] = R0[0]; for (const r of R0) if (b.rooms.length < 9 && !b.rooms.some(q => q.n === r.n)) b.rooms.push(r); }
+  for (const t of NEWPL) { if (S.has[t]) continue; S.has[t] = 1; if (all().some(b => b.t === t)) continue; const f = free(); if (f.length < 2) { L.push({ t }); continue; } const cz = i.plots.findIndex(b => b?.t === 'cocoa'), k = BEST[t].find(k => f.includes(k)) ?? (t === 'rink' && cz >= 0 ? f.sort((a, b) => Math.hypot(plotXZ(a)[0] - plotXZ(cz)[0], plotXZ(a)[1] - plotXZ(cz)[1]) - Math.hypot(plotXZ(b)[0] - plotXZ(cz)[0], plotXZ(b)[1] - plotXZ(cz)[1]))[0] : f.sort((a, b) => Math.hypot(plotXZ(a)[0], plotXZ(a)[1] - 19) - Math.hypot(plotXZ(b)[0], plotXZ(b)[1] - 19))[0]); i.plots[k] = mkB(t); L.push({ t, id: i.plots[k].id }); }
+  if (old) { closer(); let n = 0; for (const f of FAMS) { const on = S.people.filter(p => p.isl === i.id).length, l = free(); if (on > 11 || l.length < 5) break; const k = l[l.length - 1 - (n % 2)], h = mkB(f.t, f.n); i.plots[k] = h; family(h.id, i.id, f.pair, f.kids); n++; } if (n) L.push({ fam: n }); S.v4 = 1; }
+  if (!S.has.glade) { S.has.glade = 1; if (L.length || S.t) L.unshift({ gl: 1 }); } freshL = L.length ? L : null; return freshL;
+}
+function closer() { // husbands, wives and parents of the same child end up about the same age. Your own age never changes by itself.
+  const fit = (a, b) => { if (!a || !b || Math.abs(a.age - b.age) <= 3) return; let [y, o] = a.age < b.age ? [a, b] : [b, a]; if (y.id !== S.me) { const t = Math.min(o.age - 1, ageRange(y)[1]); if (t > y.age) y.age = t; } if (Math.abs(a.age - b.age) > 3 && o.id !== S.me) { const t = Math.max(y.age + 1, ageRange(o)[0] < o.age ? Math.max(20, ...kids(o).map(k => k.age + 18)) : o.age); if (t < o.age) o.age = t; } };
+  for (const p of S.people) { if (p.spouse) fit(p, P(p.spouse)); if (p.parents.length > 1) fit(P(p.parents[0]), P(p.parents[1])); }
+}
+MORE.sheets.fresh = () => ['New in town', `<p>Your town grew! Tap a place to go there.</p><div class="grid wide">${(freshL || []).map(o => o.fam ? '' : o.gl ? `<button class="tile" data-a="glade">${gladePic()}Fairy glade<small>Fairies, elves and a wishing tree</small></button>` : `<button class="tile" ${o.id ? `data-a="visit" data-v="${o.id}"` : 'data-a="build"'}>${bPic(o.t, BUILD[o.t].c)}${esc(BUILD[o.t].n)}<small>${o.id ? NEWTX[o.t] : 'Your island is full. Build it on a new island.'}</small></button>`).join('')}</div>${(freshL || []).some(o => o.fam) ? '<h3>New neighbors</h3><p>New families moved in. Say hello when you see them!</p>' : ''}<div class="row" style="margin-top:12px"><button class="btn white" data-a="close">Look around by myself</button></div>`];
+MORE.acts.visit = id => { for (const i of W.isl) { const k = i.d.plots.findIndex(b => b?.id === id); if (k < 0) continue; closeSheet(); const d = doorOf(i, k), m = W.pl; m.x = d.x; m.z = d.z + 3; m.y = 2; m.path = null; m.pose = ''; m.face = PI; W.yaw = 0; W.pitch = .34; W.dist = 17; W.snap = true; W.over = false; W.map = false; tune(500, 750); draw(); return; } };
+MORE.acts.build = () => { closeSheet(); openSheet('travel'); };

@@ -1,0 +1,2 @@
+{ "name": "Sunny Family Islands", "short_name": "Sunny Islands", "description": "Make a family, build a town, and live on your own islands.", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any", "background_color": "#39b9ec", "theme_color": "#39b9ec",
+  "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }] }

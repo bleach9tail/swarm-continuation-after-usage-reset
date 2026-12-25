@@ -1,0 +1,5 @@
+// GAME=folder node ldt.js : time from pressing a saved family to the first pictures, with the clock of the page itself
+(async () => { const g = await require('./h.js')(1280, 720), { p, errs } = g; await p.waitForSelector('#accounts button', { timeout: 90000 });
+  await p.evaluate(() => { draft = { p: newPerson({ age: 30, name: 'Zoe' }), theme: 'sunny' }; startGame(draft.p); store.put(S); location.reload(); }).catch(() => {}); await p.waitForTimeout(500); await p.waitForSelector('[data-a=load]', { timeout: 90000 }); await p.waitForTimeout(1500);
+  const r = await p.evaluate(async () => { const o = [], t0 = performance.now(), W0 = W.frame; W.frame = d => { const a = performance.now(); W0(d); o.push(Math.round(performance.now() - a)); }; document.querySelector('[data-a=load]').click(); const click = Math.round(performance.now() - t0); await new Promise(r => { const f = () => performance.now() - t0 > 25000 || o.length > 25 ? r() : setTimeout(f, 200); f(); }); return { click, frames: o.slice(0, 26), all: Math.round(performance.now() - t0) }; });
+  console.log(process.env.GAME.slice(-14), JSON.stringify(r), errs.length); await g.end(); })();
