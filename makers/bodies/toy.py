@@ -58,7 +58,11 @@ for i, b in enumerate(H['bodies']):
     b['limb'] = [round(float(ar * q), 4) for q in np.interp(np.arange(9) / 8, [-.1, .1, .5, .85, 1], [1.12, 1.1, 1, .9, .84])] + [round(float(lr * q), 4) for q in np.interp(np.arange(9) / 8, [0, .1, .5, .9, 1], [1.06, 1.05, 1, .95, .95])]
     fm = used & (part == 4) & (t > .97); b['foot'] = [round(float(q), 4) for q in (P[fm, 0].min(), P[fm, 0].max(), P[fm, 2].min(), P[fm, 2].max(), b['foot'][4])]
     b['P'] = np.clip(np.round(P / pos), -32767, 32767).astype('<i2').ravel()
-for q in H['shape'].values(): q[0] *= .5
+# some grown-ups are a bit rounder: a bigger soft tummy, arms and legs, nothing else
+for q, i in (('heavyf', 5), ('heavym', 12)):
+    b = H['bodies'][i]; P = b['P'].reshape(-1, 3) * pos; J = np.array(b['J']).reshape(-1, 3); v = (P[:, 1] - J[0, 1]) / (J[21, 1] - J[0, 1]) * .7; D = np.zeros_like(P); m = (part == 0) & used; r = np.maximum(np.hypot(P[:, 0], P[:, 2] - .015), 1e-5); k = .034 * np.exp(-((v - .14) / .26) ** 2) * sm(.62, .45, v); D[m] = (np.c_[P[:, 0] / r, 0 * r, (P[:, 2] - .015) / r * 1.15] * k[:, None])[m]
+    for g in range(30): D = np.where((m & (v > -.02))[:, None], D, .5 * D + .5 * (A @ D)) if g < 12 else D + .5 * (A @ D - D)
+    D[~used] = D[near[~used]] if len(near) == nb else 0; D[part == 5] = 0; mx = float(np.abs(D).max()); H['shape'][q] = [mx, np.round(D / mx * 127).astype('i1').ravel()]
 # which bones pull at the skin around the arms: the shoulder follows gently, the tummy stays where it is
 b = H['bodies'][2]; P = b['P'].reshape(-1, 3) * pos; J = np.array(b['J']).reshape(-1, 3); si = get(H['si']).reshape(-1, 4); sw = get(H['sw']).reshape(-1, 4) / 255.; GRP = np.array([0, 3, 4, 3, 4, 1, 2, 1, 2, 5, 5, 5, 5, 1, 2, 3, 4, 0]); W4 = np.zeros((nb, 18))
 for c in range(4): W4[np.arange(nb), si[:, c]] += sw[:, c]

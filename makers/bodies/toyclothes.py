@@ -62,7 +62,8 @@ def cut(K, name, it):
     stray = (v < .44) if not sleeves else (v < .3) & (dd0 < .05) & (rmin > .12); W[np.ix_(stray, aw)] = 0; W[W.sum(1) < .01, 17] = 1; W /= W.sum(1)[:, None]
     ga = [W[:, GRP == g].sum(1) for g in range(6)]; aL, aR, lL, lR = ga[1], ga[2], ga[3], ga[4]
     nc, comp = connected_components(A); vmax, vmin = np.full(nc, -9.), np.full(nc, 9.); np.maximum.at(vmax, comp, v); np.minimum.at(vmin, comp, v); jacket = (vmax[comp] > .3) & (vmin[comp] > -.45); lL, lR = np.where(jacket, 0, lL), np.where(jacket, 0, lR) # the hem of a top or jacket hangs around both legs together
-    soft = lambda e, cap: np.where(e < .009, .009 + .25 * np.maximum(e - .009, -.012), .009 + cap * (1 - np.exp(-(e - .009) / cap)))
+    outer = .013 if re.search('jacket|cardi|coat|varsity|puffer|teddy|ziphood|field|robe', name) else 0 # room for the shirt under it
+    soft = lambda e, cap: outer + np.where(e < .009, .009 + .25 * np.maximum(e - .009, -.012), .009 + cap * (1 - np.exp(-(e - .009) / cap)))
     def press(e, key, k): # folds stay, only smaller
         key = np.round(key).astype(int); key -= key.min(); c = np.bincount(key); a = np.bincount(key, e) / np.maximum(c, 1); return a[key] + (e - a[key]) * k
     # raise the armpit: real sleeves are cut low, on short arms that would look like wings
