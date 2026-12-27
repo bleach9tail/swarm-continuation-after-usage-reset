@@ -373,8 +373,6 @@ const tillDing = () => { beep(1180, .12, 0, 'sine', .05); beep(1570, .3, .09, 's
 { const b0 = window.brainIn; window.brainIn = (a, dt) => { if (a.shop) return shopBrain(a, dt); if (SHK.on && a.bench) return benchBrain(a, dt); if (SHK.b && !a.p.sb && custBrain(a, dt)) return; b0(a, dt); }; }
 // eating and drinking: the hand goes up to the mouth and back
 { const u0 = Char.prototype.update; Char.prototype.update = function (dt, sp) { u0.call(this, dt, sp); const n = this.nom || 0; this.nk = (this.nk || 0) + (n - (this.nk || 0)) * Math.min(1, dt * 6); if (this.nk < .02) return; const u = this.nk, s = this.bite != null ? this.bite : Math.max(0, Math.sin(this.t * 1.5)) ** .6, go = (o, x, y, z) => { o.rotation.x += (x - o.rotation.x) * u; o.rotation.y += (y - o.rotation.y) * u; o.rotation.z += (z - o.rotation.z) * u; }; go(this.ar, -.75 - s * .55, -.3 - s * .28, .1); go(this.fr, -1.2 - s * .82, 0, 0); if (this.bite == null) go(this.head, .04 + s * .06, -.05, 0); }; const d0 = Agent.prototype.draw; Agent.prototype.draw = function (dt) { this.ch.nom = this.nom || 0; d0.call(this, dt); }; }
-// clothes have no eyelids: without this they jump forward over an apron or a vest each time somebody blinks or smiles
-{ const b0 = Char.prototype.build; Char.prototype.build = function () { const r = b0.apply(this, arguments); for (const m of this.meshes || []) { const A = m.geometry.attributes; if (!A.mB && A.position) m.geometry.setAttribute('mB', new THREE.BufferAttribute(new Int8Array(A.position.count * 4), 4)); } return r; }; }
 
 // ---------- what you can take from each shelf ----------
 const FXG = {
