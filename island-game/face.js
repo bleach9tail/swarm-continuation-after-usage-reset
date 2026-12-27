@@ -73,7 +73,7 @@ vec3 ro=mix(sk*vec3(1.04,.7,.7)+vec3(.05,.0,.02),sk*vec3(1.3,.8,.78)+vec3(.05,.0
 float ns=length((p-vec2(0.,ey-.21))/vec2(.085,.065));c=mix(c,ro,.42*smoothstep(1.25,.2,ns));c+=(sk*.2+.05)*smoothstep(.4,.0,length((p-vec2(.0,ey-.175))/vec2(.07,.05)));
 // eyes
 vec2 r=vec2(.17,.228)*es*(et==0?.74:1.),e=vec2(q.x-${EYEX},p.y-ey);float sx=p.x<0.?-1.:1.;vec2 n=e/r;
-float ch=clamp((sm-1.05)*1.1,0.,.3)+(et==2?.32:0.),hT=mix(1.,-.62,bl),hB=mix(-1.,.55,ch);hB=mix(hB,-.62,bl);
+float ch=clamp((sm-1.05)*1.1,0.,.3)+(et==2?.24:0.),hT=mix(1.,-.62,bl),hB=mix(-1.,.55,ch);hB=mix(hB,-.62,bl);
 float dT=bow(n,hT,r),dB=-bow(n,hB,r),in_=fe(max(dT,dB),W)*step(abs(n.x),1.);
 c=mix(c,lid,.5*fe(bow(n*vec2(.93,.86),1.,r),W*3.)*step(-.1,n.y+bl)*(fA_.w>0.?1.:0.)*max(bl,.55)*(1.-in_));
 if(in_>0.){vec2 g=vec2(vM.w*sx,-vM2)*.32;vec2 h=vec2(p.x-sx*${EYEX},p.y-ey)/r,k=(n-g)/vec2(.8,.9);float f=length(k),ir=smoothstep(1.02,.96,f);vec3 w=vec3(.96,.955,.95)*mix(1.,.72,smoothstep(.2,1.,n.y));vec3 i=mix(ec*1.35+vec3(.1,.09,.08),ec*.42,smoothstep(-.75,.55,k.y));i+=(ec*.8+.12)*smoothstep(.62,.0,length((k-vec2(0.,-.55))/vec2(.85,.55)))*.6;i=mix(i,ec*.2,smoothstep(.78,.98,f));i=mix(i,vec3(.035,.02,.03),smoothstep(.54,.46,length(k*vec2(1.05,.95))));
@@ -86,7 +86,7 @@ c=mix(c,ink,fe(L,W));c=mix(c,ink,.3*fe(abs(dB)-.006,W)*step(abs(n.x),.96)*(1.-bl
 // brows
 float bx=(q.x-${EYEX}-.01)/(.135*mix(1.,.9,es)),by=ey+r.y*(et==0?1.35:1.)+.105+.03*op+.012*sm-.03*old,yb=by+.04*(1.-bx*bx)-.012*bx,th=(gl==1?.0165:.022)*(1.-.3*bx*bx);float db=abs(bx)<1.?abs(p.y-yb)/sqrt(1.+pow(.08*bx/.13+.09,2.))-th:length(vec2((abs(bx)-1.)*.13,p.y-by+.012*sign(bx)))-th*.7;c=mix(c,bc,.92*fe(db,W));
 // mouth
-float my=ey+${MOUTHY},w=(mt==2?.066:mt==1?.145:.125)+.024*sm,k=(mt==2?.024:.056)*sm*(1.-.35*op),H=op*(mt==2?.11:.17),mx=p.x/w;vec3 ln=mix(mix(sk*vec3(.42,.2,.22),vec3(.4,.1,.12),.45),vec3(.13,.025,.03),dk);float lt=mix(.0145,.0165,dk);if(fA_.z>=0.){ln=un3(fA_.z);lt=.021;}
+float my=ey+${MOUTHY},w=(mt==2?.082:mt==1?.145:.125)+.024*sm,k=(mt==2?.046:.056)*sm*(1.-.35*op),H=op*(mt==2?.11:.17),mx=p.x/w;vec3 ln=mix(mix(sk*vec3(.42,.2,.22),vec3(.4,.1,.12),.45),vec3(.13,.025,.03),dk);float lt=mix(.0145,.0165,dk);if(fA_.z>=0.){ln=un3(fA_.z);lt=.021;}
 float yU=my+k*(mx*mx-.5),sl=2.*k*mx/w;if(mt==3){float a=(abs(p.x)-w*.5)/(w*.5);yU=my+.012-.05*sqrt(max(0.,1.-a*a));sl=1.2*a;}
 float dU=abs(mx)<1.?abs(p.y-yU)/sqrt(1.+sl*sl):length(vec2((abs(mx)-1.)*w,p.y-my-k*.5));
 if(H>.012&&abs(mx)<1.05){float s=sqrt(max(0.,1.-mx*mx)),yL=yU-H*s,dL=max(p.y-yU,yL-p.y);float g=(yL-p.y)/sqrt(1.+pow(H*mx/max(s,.2)/w,2.));float ins=fe(max(p.y-yU,g),W)*step(abs(mx),1.);vec3 m=vec3(.36,.06,.09);m=mix(m,vec3(.93,.45,.47),fe((length((p-vec2(0.,my-k*.5-H*1.02))/vec2(w*.72,H*.52))-1.)*H*.5,W));if(mt!=2)m=mix(m,vec3(.97,.96,.94),fe(yU-p.y-(mt==1?.45:.24)*H,W));c=mix(c,m,ins);if(abs(mx)<1.)dU=min(dU,abs(g)+.002);}
