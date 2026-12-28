@@ -1,7 +1,6 @@
 // ---------- people ----------
-const lookOf = (p, o) => { const L = { hatc: '#ff5a4e', ...p.look, ...o }; L.skin ||= SKINS[3]; L.hc ||= '#5a3420'; L.c1 ||= '#ff7fb5'; L.c2 ||= '#3d6fe0'; if (p.age >= 60 && L.hair !== 'scarf') L.hc = mix(L.hc, '#e9e7ee', Math.min(1, (p.age - 55) / 20)); return L; };
+const lookOf = (p, o) => { const L = { hatc: '#ff5a4e', ...p.look, ...o }; L.skin ||= SKINS[3]; L.hc ||= '#5a3420'; L.c1 ||= '#ff7fb5'; L.c2 ||= '#3d6fe0'; faceOf(p, L); if (p.age >= 60 && L.hair !== 'scarf') L.hc = mix(L.hc, '#e9e7ee', Math.min(1, (p.age - 55) / 20)); return L; };
 const sm3 = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
-// ---------- hair: every lock is a real strip that knows which way it grows, so light runs along the strands ----------
 
 function hat3(b, h, c, r) {
   const d = dk(c, .18), band = (q = c) => b.tor(0, .05 * r, -.02 * r, 1.13 * r, .07 * r, q, {}, PI);

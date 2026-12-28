@@ -1,13 +1,13 @@
-// The big wardrobe: real sewn clothes (hoodies, baggy jeans, jackets, skirts...), shoes and hair, and looks that go together.
-// wear.json holds the shapes. The clothes were cut and hung on our own people for this game; the shoes, glasses and some hair
+// The big wardrobe: real sewn clothes (hoodies, baggy jeans, jackets, skirts...), shoes, and looks that go together.
+// wear.json holds the shapes. The clothes were cut and hung on our own people for this game; the shoes and glasses
 // come from the free CC0 collections of the MakeHuman community. If the file cannot be read, the older clothes are used.
 FK.load0 = FK.load;
 const wrRead = async () => {
   const r = await fetch('wear.json'); if (!r.ok) throw Error('wear.json ' + r.status); const s = atob((await r.json()).b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
   const n = new DataView(u.buffer).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(u.subarray(4, 4 + n))), T = { i1: Int8Array, u1: Uint8Array, i2: Int16Array, u2: Uint16Array }, at = 4 + n, A = q => new T[q[0]](u.buffer, at + q[1], q[2]);
-  for (const o of Object.values(H.items)) for (const k of ['r', 'w', 'o', 'uv', 'm', 'I', 'si', 'sw', 'h', 'z']) o[k] = A(o[k]); for (const o of Object.values(H.hair)) for (const k of ['P', 'uv', 'm', 'I', 'al']) o[k] = A(o[k]); return H;
+  for (const o of Object.values(H.items)) for (const k of ['r', 'w', 'o', 'uv', 'm', 'I', 'si', 'sw', 'h', 'z']) o[k] = A(o[k]); return H;
 };
-FK.load = async say => { const more = wrRead().catch(e => { console.warn('wear', e.message); return null; }); await FK.load0(say); const H = await more; if (H) { Object.assign(FK.items, H.items); Object.assign(FK.hair, H.hair); wrShoes(); } };
+FK.load = async say => { const more = wrRead().catch(e => { console.warn('wear', e.message); return null; }); await FK.load0(say); const H = await more; if (H) { Object.assign(FK.items, H.items); wrShoes(); } };
 const wrHas = n => !!FK.items?.[n];
 
 // ---------- which cloth is used for which thing in the closet ----------
@@ -195,7 +195,7 @@ const WRSEE = { // which part of the body each picture shows, and from which sid
 const WRBACK = new Set('ponytail highpony ponybang sidepony pigtails pigbang braids braid1 sidebraid bubble bun bunbang'.split(' ')); // hair you see best from the side
 const WRBASE = { outfit: 'mix', top: 'tee', c1: '#ffffff', c2: '#5b82b8', c3: '#ffffff', bot: 'jeans', jak: 'none', shoe: 'sneakers', shc: '#ffffff', sock: 'ankle', sockc: '#ffffff', hat: 'none', gl: 'none', ering: 'none', neck: 'none', back: 'none', bag: 'none', wrist: 'none', paint: 'none', art: 'none', pat: 'plain', patb: 'plain', wings: 'none' }, WRUSE = { top: ['c1', 'c3', 'pat', 'art'], bot: ['c2', 'patb', 'patc'], jak: ['jakc', 'jakc2', 'jpat'], outfit: ['c1', 'c2', 'c3', 'pat', 'art'], shoe: ['shc'], sock: ['sockc'], hat: ['hatc'], gl: ['glc'], ering: ['eringc'], neck: ['neckc'], back: ['backc'], bag: ['bagc'], wrist: ['wristc'], paint: ['paintc'], hair: ['hc', 'hc2'] };
 function wrPic(p, f, k, all) { // one thing on this very person, with plain clothes around it, so a tap never draws all pictures again
-  const L = p.look, q = { ...WRBASE }; for (const x of ['skin', 'hair', 'hc', 'hc2', 'eye', 'ec', 'mouth', 'ears']) if (L[x] != null) q[x] = L[x]; if (!['hat', 'hair', 'outfit'].includes(f) && WRLONG.has(q.hair)) q.hair = 'bun'; if (all) Object.assign(q, all); else { for (const x of WRUSE[f]) if (L[x] != null) q[x] = L[x]; q[f] = k; if (f === 'shoe' || f === 'sock') q.bot = 'shorts'; if (f === 'shoe') q.sock = 'none'; if (f === 'sock') q.shoe = 'loafer', q.shc = '#5f4a3c'; if (f === 'bot' && q.c2 === '#ffffff') q.c1 = '#8fd0ff'; if (f === 'jak') q.jakc ||= '#3d6fe0'; if (f === 'outfit' && FULLS[k] && /gown|princess|ballg|tutu|monarch|rose|snowq/.test(k)) q.shoe = 'ballet'; }
+  const L = p.look, q = { ...WRBASE }; for (const x of ['skin', 'hair', 'hc', 'hc2', 'eye', 'ec', 'mouth', 'ears', ...FACEK]) if (L[x] != null) q[x] = L[x]; if (!['hat', 'hair', 'outfit'].includes(f) && WRLONG.has(q.hair)) q.hair = 'bun'; if (all) Object.assign(q, all); else { for (const x of WRUSE[f]) if (L[x] != null) q[x] = L[x]; q[f] = k; if (f === 'shoe' || f === 'sock') q.bot = 'shorts'; if (f === 'shoe') q.sock = 'none'; if (f === 'sock') q.shoe = 'loafer', q.shc = '#5f4a3c'; if (f === 'bot' && q.c2 === '#ffffff') q.c1 = '#8fd0ff'; if (f === 'jak') q.jakc ||= '#3d6fe0'; if (f === 'outfit' && FULLS[k] && /gown|princess|ballg|tutu|monarch|rose|snowq/.test(k)) q.shoe = 'ballet'; }
   const a = Math.max(p.age, 5), P2 = { ...p, age: a, look: q }, tall = f === 'outfit', key = 'w' + f + a + (p.call || '') + JSON.stringify(q); return wrImg(key, () => { const g = poseOf(P2, {}); return g; }, o => WRSEE[f === 'hair' && WRBACK.has(k) ? 'hairb' : f](BODY(a), o), tall ? 270 : 280, tall ? 360 : 280);
 }
 MORE.acts.wrlook = v => { const [i, k] = v.split(':').map(Number), q = WRLOOK[i][1][k][1]; wrPut(draft.p.look, q); tune(620, 780, 930); wrHop(); showMaker(1); };
