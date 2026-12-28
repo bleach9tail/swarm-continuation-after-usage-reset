@@ -55,7 +55,7 @@ const THEMES = {
 };
 
 // a paler color made rich, for the walls and floors of a room
-const rich = (q, s = 1.35, l = .84) => { const c = new THREE.Color(q), h = {}; c.getHSL(h); const w = h.h > .05 && h.h < .2 && h.l > .7; /* cream turns to warm apricot, not to mustard */ return '#' + c.setHSL(w ? h.h * .5 + .035 : h.h, Math.min(1, h.s * s), Math.min(w ? .84 : .8, h.l * (w ? .94 : l))).getHexString(); };
+const rich = (q, s = 1.35, l = .84) => { const c = new THREE.Color(q), h = {}; c.getHSL(h); const w = h.h > .05 && h.h < .2 && h.l > .7; /* cream turns to warm apricot, not to mustard */ return '#' + c.setHSL(w ? h.h * .5 + .035 : h.h, Math.min(1, h.s * s), Math.min(w ? .77 : .78, h.l * (w ? .88 : l))).getHexString(); };
 { // deep, rich colors everywhere: a blue sky, a bluer sea, juicy grass and warm sand
   const c = new THREE.Color(), h = {}, deep = (q, s, l, hue, k = 0) => { c.set(q).getHSL(h); let d = hue == null ? 0 : hue - h.h; return '#' + c.setHSL(h.h + d * k, Math.min(1, h.s < .05 ? h.s : h.s * s + .04), h.l * l).getHexString(); };
   for (const k in THEMES) { const T = THEMES[k], cold = k === 'snow'; T.sky = [deep(T.sky[0], 1.15, .8, .575, k === 'candy' ? .2 : .6), deep(T.sky[1], 1.2, .86, .54, k === 'sunny' || cold ? .5 : 0)]; T.sea = [deep(T.sea[0], 1.25, .98, .545, .7), deep(T.sea[1], 1.3, .95, .59, .75)]; T.riv = k === 'candy' ? T.riv : [deep(T.riv[0], 1.2, .92, .54, .5), deep(T.riv[1], 1.25, .92, .58, .6)]; T.land = cold ? T.land : deep(T.land, .82, .74, .345, k === 'candy' || k === 'desert' ? 0 : .5); for (const q of ['sand', 'path', 'road', 'pave']) T[q] = deep(T[q], .92, cold ? .97 : .87); }
