@@ -57,7 +57,7 @@ class Bake {
   }
   done(ao = 0) { return { main: this.geo(0, ao), glow: this.geo(1, 0), bulb: this.geo(2, 0), signs: this.signs, fur: this.fur }; }
 }
-const U = { heat: { value: 0 }, fog: { value: 0 }, isl: { value: new THREE.Vector3() }, wet: { value: 0 }, fd: { value: new THREE.Vector4() }, night: { value: 0 }, time: { value: 0 }, sn: { value: 0 }, se: { value: new THREE.Vector3() }, sr: { value: new THREE.Vector3() } }; // sn: snow on roofs; se and sr: how much fall, spring and snow
+const U = { mk: { value: 1 }, heat: { value: 0 }, fog: { value: 0 }, isl: { value: new THREE.Vector3() }, wet: { value: 0 }, fd: { value: new THREE.Vector4() }, night: { value: 0 }, time: { value: 0 }, sn: { value: 0 }, se: { value: new THREE.Vector3() }, sr: { value: new THREE.Vector3() } }; // sn: snow on roofs; se and sr: how much fall, spring and snow
 const MAT = {
   main: surfaced(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62 }), 'main'), skin: surfaced(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55 }), 'skin', { rim: .42, skin: 1 }),
   glow: glassy(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .1, metalness: .05 })), sway: surfaced(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .7, side: 2 }), 'sway', { sway: 1, rim: .36 }),

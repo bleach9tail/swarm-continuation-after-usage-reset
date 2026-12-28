@@ -54,6 +54,11 @@ const THEMES = {
   desert: { pz: ['#1c8fa0', '#e2743c', '#ffd98a'], bench: '#e8c08a', rv: 1, fl: ['#ff7a4a', '#ffd23f'], riv: ['#22cfc0', '#0c8f98'], lay: 6, cob: 7, n: 'Desert oasis', sky: ['#55b9e6', '#ffe7bd'], sea: ['#1fb7b5', '#0e8c94'], sand: '#ffe0a0', land: '#f3c06e', path: '#ffe9bd', road: '#d98f5a', pave: '#f5dcae', tree: 'cactus' }
 };
 
+{ // deep, rich colors everywhere: a blue sky, a bluer sea, juicy grass and warm sand
+  const c = new THREE.Color(), h = {}, deep = (q, s, l, hue, k = 0) => { c.set(q).getHSL(h); let d = hue == null ? 0 : hue - h.h; return '#' + c.setHSL(h.h + d * k, Math.min(1, h.s < .05 ? h.s : h.s * s + .04), h.l * l).getHexString(); };
+  for (const k in THEMES) { const T = THEMES[k], cold = k === 'snow'; T.sky = [deep(T.sky[0], 1.15, .8, .575, k === 'candy' ? .2 : .6), deep(T.sky[1], 1.2, .86, .54, k === 'sunny' || cold ? .5 : 0)]; T.sea = [deep(T.sea[0], 1.25, .98, .545, .7), deep(T.sea[1], 1.3, .95, .59, .75)]; T.riv = k === 'candy' ? T.riv : [deep(T.riv[0], 1.2, .92, .54, .5), deep(T.riv[1], 1.25, .92, .58, .6)]; T.land = cold ? T.land : deep(T.land, .82, .74, .345, k === 'candy' || k === 'desert' ? 0 : .5); for (const q of ['sand', 'path', 'road', 'pave']) T[q] = deep(T[q], .92, cold ? .97 : .87); }
+}
+
 // name, first colour, then w for wall items or r for rugs in the last place
 const FURN = {
   bed: ['Bed', '#3d6fe0', 0, ''],
