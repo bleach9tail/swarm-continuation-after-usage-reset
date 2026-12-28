@@ -34,6 +34,12 @@ function poseNow(ch, P, dt) { // the pose of this moment, or nothing when the bo
   const o = PZ[ch.pzK](ch.pzT); if (ch.pzM > 0) return o; const f = a => a && [a[0], -a[1], -a[2]], k = o.f; return { ...o, w: -o.w, f: [k[3], k[4], k[5], k[0], k[1], k[2], k[7], k[6]], up: o.up && [o.up[1], o.up[0]], hip: f(o.hip), ch: f(o.ch), head: f(o.head), al: o.ar, ar: o.al };
 }
 
+// arms and head of a pose while somebody stays in their seat
+function sitArms(ch, k, t, br) {
+  const up = Math.sin(t * 12) * .15, o = k === 'cheer' ? { al: [[-.3, 0, 2.4 + up], [-.35, 0, .3]], ar: [[-.3, 0, 2.4 - up], [-.35, 0, .3]], head: [-.12, 0, 0] } : k === 'eatc' ? (u => ({ al: [[-.55, 0, .1], [-.9, 0, -.2]], ar: u ? 'mouth' : [[-.6, 0, .1], [-1, 0, -.2]], head: [u ? .02 : .14, 0, 0] }))(Math.sin(t * 2.6) > 0) : PZ[k]?.(t); if (!o) return;
+  if (o.al) armPose(ch, -1, o.al, br); if (o.ar) armPose(ch, 1, o.ar, br); if (o.head) aim(ch, 'head', o.head[0] + br, o.head[1], o.head[2]);
+}
+
 // ---------- the emote button ----------
 const EMOTES = [['bigw', 'Big wave', 2.6], ['peace', 'Peace', 2.8], ['heartup', 'Big heart', 3], ['kiss', 'Blow a kiss', 2.2], ['twirl', 'Twirl', 1.65], ['dance', 'Dance', 6], ['floss', 'Floss', 4.2], ['robot', 'Robot', 4], ['dab', 'Dab', 1.43], ['star', 'Star jump', 1.8], ['jacks', 'Jumping jacks', 3.7], ['flex', 'So strong', 2.6], ['giggle', 'Giggle', 2.4], ['clapc', 'Clap', 2.6], ['think', 'Hmm', 3], ['shyh', 'Shy', 3.4], ['curtsy', 'Curtsy', 1.9], ['bow', 'Bow', 1.9], ['yawn', 'Sleepy', 2.6], ['cheer', 'Hooray', 2.6], ['shrug', 'Who knows', 1.8], ['fist', 'Yes!', 2.4], ['stretch', 'Stretch', 3.5], ['glasses', 'Clever', 2.4]];
 const EMC = { heartup: '#ff6fa0', kiss: '#ff6fa0', star: '#ffd84f', twirl: '#ffb3e0', bigw: '#ffe08a', cheer: '#ffd84f', flex: '#ffa04a' };

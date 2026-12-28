@@ -46,7 +46,7 @@ const FX = (() => {
         {float ao=pow(a,1.8),lm=dot(c,vec3(.3,.6,.1));vec3 al=clamp(c/(lm*1.6+.12),0.,1.);c*=mix(mix(vec3(.12,.12,.2),al*.55,.5),vec3(1.),ao);} // light bounces a little of each colour into its own corners
         {float y=dot(c,vec3(.3,.6,.1)),k=nt*nk*(1.-smoothstep(.55,1.5,y));c=mix(c,mix(vec3(y),c,.72)*vec3(.5,.6,1.02),k*.66);}
         if(hY>.003)c+=texture2D(Y,u).rgb*yc*hY;
-        if(hB>.5)c+=texture2D(B,u).rgb*(.06+.15*nt);
+        if(hB>.5)c+=texture2D(B,u).rgb*(.06+.15*nt)*(.12+.88*a0);
         c=mix(c,vec3(.022,.012,.034),line(fz,a0));
         c=tone(c*ex);float y=dot(c,vec3(.2126,.7152,.0722));{float mx=max(c.r,max(c.g,c.b)),s=(mx-min(c.r,min(c.g,c.b)))/(mx+1e-4);c=max(mix(vec3(y),c,mix(1.5,1.04,smoothstep(.25,.9,s))),0.);}{float k=max(y-.46,0.);c*=1.-k*k*.7/max(y,.01);} /* bright whites roll off softly, so snow and white walls do not glare on a big TV */ c=mix(c,c*vec3(1.035,1.,.955),y)+vec3(.0,.003,.012)*(1.-y)*(1.-y);
         vec2 q=(u-R.xy)/R.zw-.5;c*=1.-dot(q,q)*.22;c=mix(c*12.92,1.055*pow(max(c,vec3(.0031)),vec3(1./2.4))-.055,step(.0031308,c));c=mix(c,c*c*(3.-2.*c),.62*(1.-smoothstep(.55,.98,dot(c,vec3(.3,.6,.1)))));c+=(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)/255.;gl_FragColor=vec4(c,1.);}`)
