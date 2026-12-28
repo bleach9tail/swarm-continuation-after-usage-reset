@@ -57,3 +57,7 @@ Pictures and results go to `tests/out`.
 ## Credits
 
 See `steam-parts/CREDITS.txt`.
+
+## Movements
+
+The walks, runs, dances and other moves in `island-game/moves.json` come from [Mesh2Motion](https://github.com/Mesh2Motion/mesh2motion-app). Its animations are CC0 (free for any use). `makers/moves/unpack.cjs` and `makers/moves/clips.py` turn them into the game's own small file. `tests/strip.js` draws eight moments of any movement side by side.
