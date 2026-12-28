@@ -39,7 +39,7 @@ const FX = (() => {
         float lu(vec2 o){return sqrt(min(dot(textureLod(C,u+o*px,0.).rgb,vec3(.3,.6,.1)),1.6));}
         vec3 soft(){float a=lu(vec2(-1.,-1.)),b=lu(vec2(1.,-1.)),c=lu(vec2(-1.,1.)),d=lu(vec2(1.,1.)),m=lu(vec2(0.)),lo=min(m,min(min(a,b),min(c,d))),hi=max(m,max(max(a,b),max(c,d)));vec3 k=textureLod(C,u,0.).rgb;if(hi-lo<max(.04,hi*.1))return k;vec2 e=vec2(c+d-a-b,a+c-b-d);e=clamp(e/(min(abs(e.x),abs(e.y))+max((a+b+c+d)*.03,.008)),-8.,8.)*px;vec3 A1=.5*(textureLod(C,u-e*.1667,0.).rgb+textureLod(C,u+e*.1667,0.).rgb),B1=A1*.5+.25*(textureLod(C,u-e*.5,0.).rgb+textureLod(C,u+e*.5,0.).rgb);float l=sqrt(min(dot(B1,vec3(.3,.6,.1)),1.6));return l<lo||l>hi?A1:B1;} // smooth edges for the lighter settings
         float iz(vec2 o){return 1./nf.x-texture2D(D,u+o*px).x*(nf.y-nf.x)/(nf.x*nf.y);}
-        float line(float z0,float a0){float H=1./px.y,rm=clamp(H*.0066,1.8,11.),o=0.;for(int i=0;i<16;i++){float an=float(i)*2.39996+.3,q=i<6?rm*.5:rm;vec2 w=vec2(cos(an),sin(an))*q*px;float m=1.-textureLod(C,u+w,0.).a;if(m<.04)continue;float zs=1./max(1./nf.x-textureLod(D,u+w,0.).x*(nf.y-nf.x)/(nf.x*nf.y),1e-5);if(a0<.03?zs>z0-.17-z0*.01:zs>z0+.03)continue;o=max(o,m*clamp(clamp(.046*oS*H/zs,1.5,rm)-q+.9,0.,1.));}return o;} // the bold line around everybody
+        float line(float z0,float a0){float H=1./px.y,rm=clamp(H*.0066,1.8,11.),lo=max(1.1,H*.0016),o=0.;for(int i=0;i<16;i++){float an=float(i)*2.39996+.3,q=i<5?lo:i<10?max(rm*.5,lo):rm;vec2 w=vec2(cos(an),sin(an))*q*px;float m=1.-textureLod(C,u+w,0.).a;if(m<.04)continue;float zs=1./max(1./nf.x-textureLod(D,u+w,0.).x*(nf.y-nf.x)/(nf.x*nf.y),1e-5);if(a0<.03?zs>z0-.17-z0*.01:zs>z0+.03)continue;o=max(o,m*clamp(clamp(.046*oS*H/zs,lo+.35,rm)-q+.9,0.,1.));}return o;} // the bold line around everybody
         vec3 tone(vec3 c){float l=max(c.r,max(c.g,c.b))+1e-5;l*=.86;c*=.86;vec3 a=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);float m=l*(2.51*l+.03)/(l*(2.43*l+.59)+.14);return clamp(mix(a,c/l*m,.55),0.,1.);} // a film curve that keeps bright colours from going neon or grey
         void main(){vec3 c=texture2D(C,ht>.01?u+vec2(sin(u.y*170.+tm*4.)+sin(u.y*71.-tm*3.),0.)*.0011*ht*smoothstep(18.,70.,1./max(iz(vec2(0.)),1e-5)):u).rgb;if(hX>.5&&ht<=.01)c=soft();float a0=textureLod(C,u,0.).a;float a=hA>.5?texture2D(A,u).x:1.;
         float z=iz(vec2(0.)),fz=1./max(z,1e-5);
@@ -237,7 +237,7 @@ const groundMat = th => {
       vec3 ground(vec2 p,float fd,float fw){
         float d=pow(pow(abs(p.x)/${IA}.,3.)+pow(abs(p.y)/${IB}.,3.),.3333),n1=Nn(p*.07),n2=Nn(p*.31),n3=Nn(p*2.3);vec3 c;vec2 pw=p;p.y-=bendZ(p);vec2 gx=dFdx(p),gy=dFdy(p);
         // grass
-        float Fa=uSr.x*gF.x,Sp=uSr.y*gF.y,Sn=max(uSr.z*gF.z,gF.w);vec3 gC=mix(gL,vec3(.8,.5,.13),Fa*.62);gC=mix(gC,gC*vec3(.96,1.06,.95),Sp);vec3 lo=gC*mix(vec3(1.),vec3(.66,.68,.62),gK),hi=mix(gC,vec3(.86,.74,.3),.26*gK);c=mix(lo,hi,clamp(n1*.75+n2*.5-.12,0.,1.));
+        float Fa=uSr.x*gF.x,Sp=uSr.y*gF.y,Sn=max(uSr.z*gF.z,gF.w);vec3 gC=mix(gL,vec3(.8,.5,.13),Fa*.62);gC=mix(gC,gC*vec3(.96,1.06,.95),Sp);vec3 lo=gC*mix(vec3(1.),vec3(.66,.68,.62),gK),hi=mix(gC*1.08,vec3(.5,.74,.16),.22*gK);c=mix(lo,hi,clamp(n1*.75+n2*.5-.12,0.,1.));
         vec2 ce=vec2(-60.+24.*clamp(floor((p.x+72.)/24.),0.,5.),-44.+25.*clamp(floor((p.y+55.)/25.),0.,3.)),y=abs(p-ce-vec2(0.,1.1))-vec2(6.6,6.1);float yd=length(max(y,0.))+min(max(y.x,y.y),0.)-.8;FM(yd=1e3;ce=vec2(9e3);)
         if(yd<0.){c=mix(hi,lo,.18+.3*smoothstep(.45,.55,abs(fract((p.x+p.y)*.28)*2.-1.)));c*=1.05;}c=mix(c,lo*.8,smoothstep(.16,.04,abs(yd+.05))*.7);
 #ifdef LITE
