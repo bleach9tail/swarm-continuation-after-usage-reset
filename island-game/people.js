@@ -1,5 +1,8 @@
 // ---------- people ----------
-const lookOf = (p, o) => { const L = { hatc: '#ff5a4e', ...p.look, ...o }; L.skin ||= SKINS[3]; L.hc ||= '#5a3420'; L.c1 ||= '#ff7fb5'; L.c2 ||= '#3d6fe0'; faceOf(p, L); if (p.age >= 60 && L.hair !== 'scarf') L.hc = mix(L.hc, '#e9e7ee', Math.min(1, (p.age - 55) / 20)); return L; };
+// clothes never look like skin: a color that comes too close to hers is made clearly lighter or darker
+const skinGap = (a, b) => { const n = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = n(a), y = n(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }, SKGAP = 50;
+const offSkin = (c, skin) => { if (!/^#[0-9a-f]{6}$/i.test(c) || skinGap(c, skin) >= SKGAP) return c; const l = parseInt(skin.slice(3, 5), 16) > 120 ? ['#7a3f8f', '#24407a'] : ['#ffffff', '#ffe08a']; for (const q of l) for (const t of [.3, .42, .55, .7]) { const k = mix(c, q, t); if (skinGap(k, skin) >= SKGAP) return k; } return l[1]; };
+const lookOf = (p, o) => { const L = { hatc: '#ff5a4e', ...p.look, ...o }; L.skin ||= SKINS[3]; L.hc ||= '#5a3420'; L.c1 ||= '#ff7fb5'; L.c2 ||= '#3d6fe0'; for (const k of ['c1', 'c2', 'c3', 'jakc']) if (L[k]) L[k] = offSkin(L[k], L.skin); faceOf(p, L); if (p.age >= 60 && L.hair !== 'scarf') L.hc = mix(L.hc, '#e9e7ee', Math.min(1, (p.age - 55) / 20)); return L; };
 const sm3 = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 
 function hat3(b, h, c, r) {

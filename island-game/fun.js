@@ -42,6 +42,8 @@ const trPic = (k, dim) => `<svg viewBox="0 0 100 100" aria-hidden="true" style="
 function prize(big, one) { // what is inside: always coins, and something nice
   const L = [], n = big ? 60 + rnd(9) * 10 : 30 + rnd(5) * 10; S.coins += n; L.push([coinPic, n + ' coins']); S.trove ||= {}; const miss = Object.keys(TROVE).filter(k => !S.trove[k]), k = one || (big || Math.random() < .4 ? miss.length && Math.random() < .8 ? pick(miss) : pick(Object.keys(TROVE)) : null);
   if (k) { S.trove[k] = (S.trove[k] || 0) + 1; L.push([trPic(k), TROVE[k][0]]); if (S.trove[k] === 1 && Object.keys(S.trove).length === Object.keys(TROVE).length) { S.coins += 1000; L.push([coinPic, 'The whole shelf is full! 1000 more coins']); } } if (!S.egg && (!S.eggs || Math.random() < (big ? .5 : .35))) { S.eggs = (S.eggs || 0) + 1; S.egg = { k: pick(Object.keys(EGGS).filter(k => !S.pets.some(p => p.k === k)).concat(S.pets.length ? [] : ['dino'])) || 'dino', m: 0 }; L.push([eggSvg(), 'A mystery egg!']); } else if (!k || Math.random() < .5) { const d = 2 + rnd(3); S.dust = (S.dust || 0) + d; L.push([dustPic, d + ' stardust']); }
+  // now and then something really big, and never more than thirty boxes without it
+  if (!one && ((S.luck = (S.luck || 0) + 1) >= 30 || Math.random() < .05)) { S.luck = 0; S.coins += 300; const w = winIt(1)[0]; L.unshift([coinPic, 'Super surprise! 300 more coins']); if (w) L.unshift([showOff(w), CLOSET[w[0]][w[1]][0]]); tune(523, 659, 784, 1046, 1318, 1568); }
   save(); coins(); return L;
 }
 // The gift is already saved; its card waits until nothing else is on the screen.

@@ -39,7 +39,7 @@ def item(k, far):
     def fn():
         tone(balls); big = balls[0][3]; cloud([(x, y, z, r*(.95 if not far else 1.02)) for x, y, z, r in balls], base if not far else cols[0], big*.09, 1500 if not far else 420)
         if not far: leaves(balls, cols, n, s, 3, .99)
-        else: leaves(balls, cols[1:], n//4, s*1.6, 3, 1.05)
+        else: leaves(balls, cols[1:], n//2, s*1.12, 3, 1.0)
     fn.__name__ = 'cr_'+k+('_l' if far else ''); return fn
 ITEMS = [item(k, far) for k in P for far in (0, 1)]
 if __name__ == '__main__':
