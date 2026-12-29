@@ -184,6 +184,7 @@ def toybox():
 
 ITEMS = [sofa, armchair, chair, stool, beanbag, bed, bunk, table, desk, tv, dresser, wardrobe, fridge, sink, counterk, stove, shelf, bath, crib, piano, toybox]
 G = [((1-2*(i+.5)/40), i*2.399963) for i in range(40)]; RAYS = [Vector((math.sqrt(1-a*a)*cos(b), a, math.sqrt(1-a*a)*sin(b))) for a, b in G]
+TONE = [lambda v: 1]  # extra light or shade for a point, for example lighter tops of trees
 def make(fn):
     P.clear(); bpy.ops.wm.read_factory_settings(use_empty=True); fn(); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); parts = {}; tv_, tf = [Vector(q) for q in ((-9, 0, -9), (9, 0, -9), (9, 0, 9), (-9, 0, 9))], [(0, 1, 2, 3)]; raw = []
     for o, c, t, gl in P:
@@ -202,7 +203,7 @@ def make(fn):
             for r in RAYS:
                 k = r.dot(n)
                 if k > .05: h = tree.ray_cast(v+n*.012, r, .9); w += k; s += k*(1 if h[0] is None else min(1, h[3]/.9)**.8)
-            a = s/w if w else 1; sh.append(round(255*(.44+.56*min(1, a*1.12)**.95)))
+            a = s/w if w else 1; sh.append(round(255*min(1, (.44+.56*min(1, a*1.12)**.95)*TONE[0](v))))
         q = parts.setdefault((c, t, gl), [[], [], [], []]); b = len(q[0]); q[0] += [[round(x*1000) for x in v] for v, _ in V]; q[1] += [[round(x*127) for x in n] for _, n in V]; q[2] += sh; q[3] += [[b+x for x in f] for f in F]; nv += len(V)
     out = []
     for (c, t, gl), (v, n, s, f) in parts.items(): out.append({'c': c, 't': t, 'g': gl, 'n': len(v), 'i': len(f)*3, 'd': base64.b64encode(np.array(v, '<i2').tobytes()+np.array(f, '<u2').tobytes()+np.array(n, 'i1').tobytes()+np.array(s, 'u1').tobytes()).decode()})

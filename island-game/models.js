@@ -47,7 +47,7 @@ class Bake {
   glow(fn) { this.k = 1; fn(this); this.k = 0; return this; }
   bulb(fn) { this.k = 2; fn(this); this.k = 0; return this; } // small lights that keep their color at night
   sign(t, x, y, z, w, h, bg, fg, o = {}) { const m = this.stack[this.stack.length - 1].clone().multiply(new THREE.Matrix4().compose(V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(o.rx || 0, o.ry || 0, 0)), V3(1, 1, 1))); this.signs.push({ t, w, h, bg, fg, m }); return this; }
-  fm(n, c) { for (const p of FM.d[n]) { const r = +p.c.slice(1), k = this.k, q = p.c[0] !== 'c' ? p.c : r > 0 ? lt(c, r) : r < 0 ? dk(c, -r) : c; if (p.g) this.k = 1; this.add(p.q, q, 0, 0, 0, { t: p.t }); this.k = k; } return this; } // a piece of furniture made in Blender
+  fm(n, c) { for (const p of FM.d[n]) { if (p.c === 'glass') { (this.panes ||= []).push(p.q); continue; } const r = +p.c.slice(1), k = this.k, q = p.c[0] !== 'c' ? p.c : r > 0 ? lt(c, r) : r < 0 ? dk(c, -r) : c; if (p.g) this.k = 1; this.add(p.q, q, 0, 0, 0, { t: p.t }); this.k = k; } return this; } // a piece of furniture made in Blender
   geo(k, ao) {
     const P = this.parts[k]; if (!P.length) return null; let nv = 0, ni = 0; P.forEach(p => { nv += p.g.attributes.position.count; ni += p.g.index ? p.g.index.count : p.g.attributes.position.count; });
     const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), col = new Float32Array(nv * 3), aP = new Float32Array(nv * 4), idx = new Uint32Array(ni), v = V3(), N = new THREE.Matrix3(); let o = 0, q = 0;
