@@ -285,7 +285,7 @@ function me3(dt) {
   if (W.ride) { if (!W.sco) W.sco = mk(nat('scooter')); if (!W.sco.parent) OUT.add(W.sco); W.sco.position.set(a.x, a.y + .02, a.z); W.sco.rotation.y = a.face; a.lift = .3; a.pose = 'wave0'; const s = a.speed; a.speed = 0; a.rs = s; } else if (W.sco?.parent) { OUT.remove(W.sco); a.lift = 0; }
   const cur = i?.d.id; if (cur && d < 1 && cur !== W.S.cur) { W.S.cur = cur; W.isle?.(i); }
 }
-W.jump = () => { const a = W.pl; if (W.fun?.on) return (W.fun.hop || W.fun.stop)?.(); if (W.drive) return MORE.hint.honk(); if (W.mode === 'out' && a && !a.jump && !a.swim) { a.vy = 10; a.y += .1; a.jump = true; sweep(320, 720, .16); } };
+W.jump = () => { const a = W.pl; if (W.fun?.on) return (W.fun.hop || W.fun.stop)?.(); if (W.drive) return MORE.hint.honk(); if (W.mode === 'out' && a && !a.jump && !a.swim) { a.vy = 10; a.y += .1; a.jump = true; sfxOr('jump', () => sweep(320, 720, .16)); } };
 W.walkTo = (x, z) => { if (W.drive || W.fun?.on) return; const a = W.pl, i = islAt(a.x, a.z)[0], q = islAt(x, z)[0]; a.pose = ''; a.arrive = null; a.path = i === q && Math.hypot(x - a.x, z - a.z) > 12 && dE(a.x - i.x, a.z - i.z) < .8 && dE(x - i.x, z - i.z) < .82 ? route(i, a.x, a.z, x, z) : [{ x, z }]; };
 
 // ---------- touch, mouse and keys ----------

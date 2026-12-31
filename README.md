@@ -11,7 +11,7 @@ This is a draft that is still being worked on.
 | `island-game` | The game itself: plain JavaScript and WebGL (three.js r147), pictures, voices and music. |
 | `steam-parts` | Turns the game into a Windows program: window, saving to files, controller, TV settings. |
 | `tests` | Scripts that play the game by themselves and report what broke. |
-| `makers` | Scripts that made the bodies, hair, voices and music. `blend/cars.py` makes the toy cars and `blend/plants.py` the crowns of trees and bushes; both add to `furni.json`. The raw material they read is not in here. `bodies/toy.py` turns the bodies into the soft toy bodies and `bodies/toyclothes.py` cuts all clothes again to fit; both read `folk.json` and `wear.json` as they were in commit 851e608. `blend/furni.py` (furniture) and `blend/hair.py` (every hairstyle, lock by lock) model with Blender's Python package. |
+| `makers` | Scripts that made the bodies, hair, voices and music. `sounds/gen.cjs` makes the little sounds (coins, doors, steps) with [jsfxr](https://github.com/chr15m/jsfxr), which is public domain. `blend/cars.py` makes the toy cars and `blend/plants.py` the crowns of trees and bushes; both add to `furni.json`. The raw material they read is not in here. `bodies/toy.py` turns the bodies into the soft toy bodies and `bodies/toyclothes.py` cuts all clothes again to fit; both read `folk.json` and `wear.json` as they were in commit 851e608. `blend/furni.py` (furniture) and `blend/hair.py` (every hairstyle, lock by lock) model with Blender's Python package. |
 | `ipad-app-parts` | The earlier iPad version. It is no longer worked on; the Windows version uses its icon. |
 
 ## Play it in a browser

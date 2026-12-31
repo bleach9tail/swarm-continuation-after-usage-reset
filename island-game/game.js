@@ -209,7 +209,7 @@ function endShow() { show = null; const f = S.done.show !== S.day; if (f) { S.do
 
 // ---------- top bar and menus ----------
 const SHOP = { grocery: ['buyfood', 'Buy food', '', 1], clothes: ['who', 'New clothes', 'look'], toys: ['who', 'Give a toy', 'gift'], library: ['play', 'Memory match', 'memory'], post: ['play', 'Mail sort', 'mail'], arcade: ['games', 'Play games'], cafe: ['who', 'Treat a friend', 'feed', 1], clinic: ['babies', 'Welcome a baby'], bakery: ['who', 'Treat a friend', 'feed', 1], icecream: ['who', 'Treat a friend', 'feed', 1], pizza: ['who', 'Treat a friend', 'feed', 1], flowers: ['who', 'Give flowers', 'gift'], salon: ['who', 'New hairstyle', 'look'], pets: ['pets', 'Adopt a pet'], furniture: ['homeshop', 'Buy furniture'], cinema: ['movie', 'Start the movie'] };
-const coins = () => $('#coins').innerHTML = `<i></i>${S.coins}`;
+const coins = () => { $('#coins').innerHTML = `<i></i>${S.coins}`; W.coinSnd?.(); };
 function draw() {
   if (!S) return; const b = view.b && findB(view.b); if (!b) view.b = null; if (draft || W.mode === 'studio') return; view.sel = W.sel;
   W.over = plotPick !== null && plotPick !== undefined && typeof plotPick !== 'number' || W.map === true; if (b) W.over = false; W.sync();
