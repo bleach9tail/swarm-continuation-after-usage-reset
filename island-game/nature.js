@@ -107,7 +107,11 @@ Object.assign(T3, {
   blossom(b) { bark(b, '#6d4437', 2.7, .28, [[1.4, 3.3, .1], [-1.2, 3.3, .1], [.2, 3.3, 1], [0, 3.4, -1]]); b.fm(LD < 1 ? 'cr_blossom_l' : 'cr_blossom', '#ffffff'); },
   pine(b) { b.as(6, () => b.cyl(0, 0, 0, .24, .42, 1.6, '#6b4630', 10)); b.add(firG(11, 1.05, .46, 2.05, 15), '#3d6b4a', 0, 0, 0, { t: 12 }); b.cyl(0, 1, 0, .1, 1.05, 4.6, '#2a4a35', 9, { t: 12 }); b.ball(0, 6.45, 0, .16, '#ffe26a', 1, 1, 1, { t: 0 }); },
 });
-THEMES.sunny.tree2 = 'round'; THEMES.forest.tree2 = 'oak'; THEMES.candy.tree2 = 'blossom'; THEMES.blossom.tree2 = 'round';
+// cotton candy on a candy cane trunk, with sprinkles
+T3.cottonc = b => { const lo = LD < 1; b.as(11, () => { b.cyl(0, 0, 0, .24, .34, 3.4, '#fff3f6', lo ? 7 : 16); }); for (let i = 0; i < (lo ? 5 : 9); i++) b.tor(0, .3 + i * (lo ? .62 : .35), 0, .3 - i * (lo ? .012 : .007), .075, '#ff5f9c', { rx: PI / 2 + .42 });
+  const P = [[0, 4.6, 0, 1.75, '#ff9dcb'], [1.35, 4.05, .35, 1.1, '#ffb7da'], [-1.35, 4.1, .2, 1.12, '#c3a2f5'], [.15, 4, 1.35, 1.08, '#ffb7da'], [-.1, 4.05, -1.35, 1.1, '#8fdff0'], [.95, 5.35, -.5, 1.05, '#8fdff0'], [-.85, 5.45, .45, 1.1, '#ffb7da'], [.25, 6.15, .1, .95, '#c3a2f5']]; for (const [x, y, z, r, c] of P) b.ball(x, y, z, r, c, 1, .9, 1, { t: LD < .2 ? 6 : lo ? 11 : 15 });
+  if (!lo) b.as(11, () => { for (let i = 0; i < 26; i++) { const q = P[i % 8], a = i * 2.4, v = .15 + (i * .37) % .75, h = Math.sqrt(1 - v * v); b.at(q[0] + Math.cos(a) * h * q[3], q[1] + v * q[3] * .9, q[2] + Math.sin(a) * h * q[3], a, () => b.cap(0, 0, 0, .05, .14, ['#ffe14a', '#ffffff', '#ff4f8a', '#4fc6e8'][i % 4], { rz: i })); } }); };
+THEMES.sunny.tree2 = 'round'; THEMES.forest.tree2 = 'oak'; THEMES.candy.tree2 = 'blossom'; THEMES.candy.tree = 'cottonc'; THEMES.blossom.tree2 = 'round';
 
 // ---------- weather: a shower now and then, puddles to splash in, then a rainbow ----------
 const WX = { on: 0, k: '', at: 99, len: 0, bow: 0 }; let rainL, rainN;
