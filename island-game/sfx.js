@@ -17,7 +17,7 @@ document.addEventListener('click', e => { const el = e.target.closest?.('button,
 const sfxGround = a => { if (W.mode === 'in') return 'wood'; const i = W.near; if (!i) return 'grass'; const x = a.x - i.x, z = a.z - i.z; if (a.y > hLocal(x, z) + .5) return 'wood'; if (!i.own && !i.d.far) { const q = unBend(x, z, i); if (Math.abs(x) < 82 && STREETS.some(s => Math.abs(q - s) < 4.4) || Math.abs(z) < 62 && AVES.some(s => Math.abs(x - s) < 4)) return 'stone'; } if (U.sn.value > .35) return 'snow'; return dE(x, z) > .84 || i.d.far === 'hawaii' ? 'sand' : 'grass'; };
 { let last = 0, air = 0, wet = 0, sw = 0; W.ticks.push(dt => {
   const a = W.pl; if (!SFXB) { if (awake) sfxLoad(); return; } if (!S || !a?.ch || W.over || W.fun?.on || W.drive || a.fly || W.ride || a.ice || a.seat) { air = 0; return; } const out = W.mode === 'out';
-  if (out && a.swim) { if (!wet) sfx('splash'); wet = 1; if (a.speed > .8 && (sw += dt) > .62) { sw = 0; sfx('swim', .9 + Math.random() * .25); } return; } if (wet && !a.swim) { wet = 0; sfx('swim', 1.1); }
+  if (out && a.swim) { if (!wet) { sfx('splash'); splashAt(a.x, a.y + .9, a.z, 22, .9); } wet = 1; if (a.speed > .8 && (sw += dt) > .62) { sw = 0; sfx('swim', .9 + Math.random() * .25); } return; } if (wet && !a.swim) { wet = 0; sfx('swim', 1.1); }
   if (out && a.jump) { air = 1; return; } if (air) { air = 0; sfx('land'); return; }
   const n = Math.floor((a.ch.ph || 0) * 2); if (n !== last) { last = n; if (a.speed > .8 && !a.pose) sfx(sfxGround(a) + (n & 1), .92 + Math.random() * .16, .6 + Math.min(.5, a.speed * .07), .12); }
 }); }
