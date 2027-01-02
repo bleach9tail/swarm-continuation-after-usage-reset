@@ -179,3 +179,4 @@ body.pad .ckx{display:none}
 .dnft{position:absolute;left:0;right:0;bottom:0;background:#2b1a4a;padding:1.4vh 3vw 2.4vh;display:grid;gap:1.4vh;justify-items:center}.dnsay{margin:0;color:#fff;font-size:clamp(20px,2.3vw,42px);line-height:1.2;text-align:center;min-height:1.2em}.dnsay b{color:#ffd23f;margin-right:.6em}.dnbar,.dnpk{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}.dnbar[hidden],.dnpk[hidden]{display:none}.dnpk .tile{width:clamp(96px,10vw,170px);background:#fff;font-size:clamp(14px,1.1vw,20px)}
 @media(max-width:760px){.dnch{width:62vw}.dnbar .btn{font-size:15px;padding:8px 12px}.dnpk .tile{width:27vw}}
 @media(prefers-reduced-motion:reduce){.dnch span.hot{animation:none}}
+.mxp{display:flex;align-items:center;justify-content:center;gap:6px}.mxp svg{width:58px;height:58px}.mxp b{font-size:20px;color:#8a7fb5}.mxg .tile{cursor:default}.mxg .tile small{font-weight:600;line-height:1.35}
